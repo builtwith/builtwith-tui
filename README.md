@@ -2,13 +2,17 @@
 
 ## Current API endpoints
 
-Uses Domain v26, Lists v13, Relationships v5, and MCP Registry v2 where supported. Existing unversioned registry methods now use v2; explicit v2 aliases remain available. Registry JSON is an array with per-endpoint tools and discovery `Overview` objects.
+Existing unversioned registry methods now use v2; explicit v2 aliases remain available. Registry JSON is an array with per-endpoint tools and discovery `Overview` objects.
 
 Relationships requests return one page (up to 1000 records). Pass `next_page` as `PAGE` while `more_results` is true, keeping the lookup domain and IP option unchanged. `OFFSET` and `SKIP` are not supported. Bulk Domain retains its separate `/v23/domain/bulk` routes.
 
-## Domain API v26
+## Lists API
 
-Domain lookups now use API v26. Technology records include numeric `confidence` scores from 0 to 1. Full JSON responses include `Meta.company_reg`, an array of company registration records with string `type` and `number` fields; registration numbers preserve leading zeros. The array is empty when unavailable or metadata is excluded. See the [API reference](https://api.builtwith.com/llms.txt).
+Filter technology lists by `ECOMMERCE_CATEGORY`, `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER`, and `CUSTOMER_SIZE`. For example, `TECH=Shopify&BUSINESS_MODEL=B2B&META=yes` returns matching Shopify sites with metadata. Pass each `NextOffset` back as `OFFSET` until it equals `END`, including after empty pages.
+
+## Domain API
+
+Domain metadata includes ranked `BusinessModel`, `TargetCustomer`, and `CustomerSize` arrays. Each entry has a `Name` and a `Likelihood` score from 0 to 100. Technology records include numeric `confidence` scores from 0 to 1. Full JSON responses include `Meta.company_reg`, an array of company registration records with string `type` and `number` fields; registration numbers preserve leading zeros. The array is empty when unavailable or metadata is excluded. See the [API reference](https://api.builtwith.com/llms.txt).
 
 A terminal-based user interface for exploring the [BuiltWith API](https://api.builtwith.com). Runs in any terminal — Windows CMD, PowerShell, or Bash.
 
@@ -24,7 +28,7 @@ A terminal-based user interface for exploring the [BuiltWith API](https://api.bu
 ## ✨ Features
 
 - 🖥️ **Full TUI experience** — navigate endpoints, enter parameters, and view results without leaving the terminal
-- 🌐 **All 23 REST API endpoints** — Domain, Change, Lists, Relationships, Free, Company to URL, Tags, Recommendations, Redirects, Keywords, Trends, Product, Trust, VAT, VAT Types, MCP Registry (v1 & v2), Vector Search, Ask API, WhoAmI, Usage, and Agent Device-Code Authorization
+- 🌐 **25 REST API operations** — Domain, Change, Lists and its two reference lookups, Relationships, Free, Company to URL, Tags, Recommendations, Redirects, Keywords, Trends, Product, Trust, VAT, VAT Types, MCP Registry (v1 & v2), Vector Search, Ask API, WhoAmI, Usage, and Agent Device-Code Authorization
 - 📡 **WebSocket Live Feed** — real-time technology detection stream with subscribe/unsubscribe commands
 - 🎨 **Color-formatted JSON** — syntax-highlighted API responses for easy reading
 - 🔑 **API key management** — save your key locally so you don't have to re-enter it
@@ -100,6 +104,8 @@ npm start
 | 21 | 📊 **Usage** | View API usage statistics |
 | 22 | 🔐 **Agent Auth Start** | Start Device-Code Authorization flow (no API key required) |
 | 23 | 🔐 **Agent Auth Token** | Poll for authorization result and access token (no API key required) |
+| 24 | Ecommerce Categories | Valid ecommerce category filter IDs and display names |
+| 25 | Primary Businesses | Valid primary business filter IDs and display names |
 
 ### 💬 Ask API — Natural Language Lookups
 

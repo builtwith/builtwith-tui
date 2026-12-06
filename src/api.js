@@ -18,7 +18,7 @@ const ENDPOINTS = {
   domain: {
     name: 'Domain API',
     description: 'Technology + metadata for a domain',
-    path: '/v26/api.json',
+    path: '/v27/api.json',
     params: [
       { name: 'LOOKUP', required: true, description: 'Domain to look up (e.g. example.com)' },
       { name: 'NOPII', required: false, description: 'Exclude PII (1 to enable)' },
@@ -41,12 +41,18 @@ const ENDPOINTS = {
   lists: {
     name: 'Lists API',
     description: 'Sites using a specific technology',
-    path: '/lists13/api.json',
+    path: '/lists14/api.json',
     params: [
       { name: 'TECH', required: true, description: 'Technology name (e.g. Shopify)' },
       { name: 'OTHERTECHS', required: false, description: 'Comma-separated additional required technologies (max 16)' },
       { name: 'COUNTRY', required: false, description: 'Comma-separated country filters (e.g. US,CA)' },
       { name: 'SINCE', required: false, description: 'Date or relative time filter (e.g. 30 days ago)' },
+      { name: 'ECOMMERCE_CATEGORY', required: false, description: 'Ecommerce category (e.g. Health-Beauty)' },
+      { name: 'PRIMARY_BUSINESS', required: false, description: 'Primary business (e.g. Accounting-Tax)' },
+      { name: 'BUSINESS_MODEL', required: false, description: 'Business model (e.g. B2B)' },
+      { name: 'TARGET_CUSTOMER', required: false, description: 'Target customer (e.g. Retailers)' },
+      { name: 'CUSTOMER_SIZE', required: false, description: 'Customer size (e.g. Mid-Market)' },
+      { name: 'META', required: false, description: 'Include company metadata (yes to enable)' },
       { name: 'SPEND', required: false, description: 'Monthly technology spend filter (number|operator, e.g. 100|GT)' },
       { name: 'REVENUE', required: false, description: 'Estimated ecommerce sales revenue filter (e.g. 100000|GT)' },
       { name: 'EMPLOYEES', required: false, description: 'Employee count filter (e.g. 50|GTE)' },
@@ -57,6 +63,22 @@ const ENDPOINTS = {
       { name: 'AIV', required: false, description: 'AI visibility filter (e.g. 50|GTE)' },
       { name: 'OFFSET', required: false, description: 'Pagination offset token' },
     ],
+  },
+  ecommerceCategories: {
+    name: 'Ecommerce Categories',
+    description: 'List filter IDs and display names',
+    path: '/lists14/api.json',
+    noApiKey: true,
+    fixedParams: { ECOMMERCE_CATEGORIES: 'yes' },
+    params: [],
+  },
+  primaryBusinesses: {
+    name: 'Primary Businesses',
+    description: 'List filter IDs and display names',
+    path: '/lists14/api.json',
+    noApiKey: true,
+    fixedParams: { PRIMARY_BUSINESSES: 'yes' },
+    params: [],
   },
   relationships: {
     name: 'Relationships API',
@@ -237,7 +259,7 @@ async function callApi(endpointKey, apiKey, paramValues) {
     return response.data;
   }
 
-  const queryParams = { KEY: apiKey };
+  const queryParams = endpoint.noApiKey ? { ...endpoint.fixedParams } : { KEY: apiKey };
   for (const [key, value] of Object.entries(paramValues)) {
     if (value !== undefined && value !== '') {
       queryParams[key] = value;
